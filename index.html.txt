@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SensiPro DPI</title>
+
+<style>
+body {
+    background: linear-gradient(black, #111);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+}
+
+h1 {
+    color: red;
+    font-size: 40px;
+}
+
+.box {
+    background: #1a1a1a;
+    padding: 20px;
+    margin: auto;
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px red;
+}
+
+select, input {
+    width: 80%;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>SENSIPRO DPI</h1>
+
+<div class="box">
+
+<h3>Marca</h3>
+<select id="marca">
+<option>Samsung</option>
+<option>Xiaomi</option>
+<option>Motorola</option>
+<option>iPhone</option>
+</select>
+
+<h3>Modelo</h3>
+<input type="text" id="modelo" placeholder="Ex: A10">
+
+<h3>Tipo</h3>
+<select id="tipo">
+<option value="alta">Alta</option>
+<option value="media">Média</option>
+<option value="baixa">Baixa</option>
+</select>
+
+<br><br>
+
+<button onclick="gerar()">GERAR SENSI</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+function gerar() {
+
+let marca = document.getElementById("marca").value;
+let modelo = document.getElementById("modelo").value;
+let tipo = document.getElementById("tipo").value;
+
+let geral, redDot, mira2x, mira4x, awm, dpi;
+
+if(tipo == "alta"){
+geral = 180;
+redDot = 170;
+mira2x = 160;
+mira4x = 150;
+awm = 130;
+dpi = 650;
+}
+else if(tipo == "media"){
+geral = 140;
+redDot = 130;
+mira2x = 120;
+mira4x = 110;
+awm = 90;
+dpi = 550;
+}
+else{
+geral = 100;
+redDot = 90;
+mira2x = 80;
+mira4x = 70;
+awm = 60;
+dpi = 450;
+}
+
+document.getElementById("resultado").innerHTML =
+"Celular: " + marca + " " + modelo + "<br><br>" +
+"Geral: " + geral + "<br>" +
+"Ponto Vermelho: " + redDot + "<br>" +
+"2x: " + mira2x + "<br>" +
+"4x: " + mira4x + "<br>" +
+"AWM: " + awm + "<br>" +
+"DPI: " + dpi;
+
+}
+</script>
+
+</body>
+</html>
